@@ -13,20 +13,22 @@
     <div class="flex items-center">
       <a href={base + '/'}>
         <button
-          class="mr-2.5 ml-2.5 bg-transparent text-base font-normal text-white hover:text-[#0ffa98]"
+          class="mr-2.5 ml-2.5 bg-transparent text-base font-normal text-white hover:text-[#0ffa98] cursor-pointer"
           >See live</button
         >
       </a>
       <div class="mr-5 flex max-[800px]:hidden">
-        <a href="https://www.npmjs.com/package/utilfly">
-          <button class="ml-2.5 flex cursor-pointer justify-center border-0 bg-transparent">
-            <img src={base + '/npm.svg'} alt="npm" />
-          </button>
+        <a
+          href="https://www.npmjs.com/package/utilfly"
+          class="ml-2.5 flex cursor-pointer justify-center border-0 bg-transparent"
+        >
+          <img src={base + '/npm.svg'} alt="npm" />
         </a>
-        <a href="https://github.com/nexivane/utilfly">
-          <button class="ml-2.5 flex cursor-pointer justify-center border-0 bg-transparent">
-            <img src={base + '/github.svg'} alt="github" />
-          </button>
+        <a
+          href="https://github.com/nexivane/utilfly"
+          class="ml-2.5 flex cursor-pointer justify-center border-0 bg-transparent"
+        >
+          <img src={base + '/github.svg'} alt="github" />
         </a>
       </div>
       <div class="max-[800px]:hidden">
