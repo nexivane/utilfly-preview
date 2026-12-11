@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap');
+@import 'tailwindcss';
+
+/* section {
+  margin-bottom: 40px;
+} */
+
+section span {
+  line-height: 30px;
+}
+
+section p {
+  line-height: 30px;
+  text-align: justify;
+}
+
+.hljs {
+  border-radius: 8px;
+  background: linear-gradient(#202b47, #151d31) !important;
+}
+
+/* Chrome, Edge, Safari */
+html {
+  color-scheme: dark;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #666 transparent;
+}
+
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #666;
+  border-radius: 5px;
+  border: 2px solid #222;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #666;
+  border-radius: 5px;
+  border: 2px solid #222;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #888;
+}
