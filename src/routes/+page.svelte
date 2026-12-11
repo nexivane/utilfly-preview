@@ -139,11 +139,15 @@
     <div bind:this={selectElement} class="relative mt-8 mb-4">
       <!-- Input -->
       <div
-        class={`flex w-full items-center justify-between rounded-xl border px-5 py-4 transition-all duration-200 ${
+        class={`cursor-text flex w-full items-center justify-between rounded-xl border px-5 py-4 transition-all duration-200 ${
           isInputFocused
             ? 'border-emerald-400 bg-[#0d1426]'
             : 'border-white/20 bg-[#0b1224] hover:border-white/20'
         }`}
+        role="button"
+        tabindex="0"
+        onkeydown={handleKeydown}
+        onclick={() => (isInputFocused = true)}
       >
         <div class="flex w-full items-center gap-3">
           <Text class="text-xl">🔥</Text>
