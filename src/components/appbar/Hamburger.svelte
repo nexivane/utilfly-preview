@@ -6,7 +6,7 @@
   /* global __APP_VERSION__ */
   const version = __APP_VERSION__
 
-  let dialog = false
+  let dialog = true
 
   function openDialog() {
     dialog = true
@@ -25,22 +25,22 @@
 >
   <img src={base + '/menu.svg'} alt="hamburger" />
 </button>
-<dialog class="fixed left-0 top-0 m-0 w-full border-0 bg-[#0b132c]" open={dialog}>
-  <div class="flex justify-between pb-10 pr-[38px] pt-[14px]">
+<dialog class="fixed left-0 top-0 m-0 w-full border-0 bg-[#0b132c] px-5" open={dialog}>
+  <div class="flex justify-between mt-8 mb-5">
     <Tag small type="primary">{version}</Tag>
-    <div class="flex">
+    <div class="flex items-center justify-center gap-3">
       <a href="https://www.npmjs.com/package/utilfly">
-        <button>
-          <img src={base + '/npm.svg'} alt="npm" />
+        <button class="cursor-pointer">
+          <img width="30" height="30" src={base + '/npm.svg'} alt="npm" />
         </button>
       </a>
       <a href="https://github.com/nexivane/utilfly">
-        <button>
-          <img src={base + '/github.svg'} alt="github" />
+        <button class="cursor-pointer">
+          <img width="30" height="30" src={base + '/github.svg'} alt="github" />
         </button>
       </a>
     </div>
-    <button on:click={closeDialog}>
+    <button on:click={closeDialog} class="cursor-pointer">
       <img src={base + '/close.svg'} alt="close" />
     </button>
   </div>

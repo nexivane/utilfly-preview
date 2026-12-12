@@ -7,17 +7,24 @@ export const navigationList = [
     title: 'Array',
     child: [
       { title: 'first()', to: '/documentation/array/first' },
+      { title: 'second()', to: '/documentation/array/second', new: true },
       { title: 'last()', to: '/documentation/array/last' },
       { title: 'findById()', to: '/documentation/array/find-by-id' },
       { title: 'findIndexById()', to: '/documentation/array/find-index-by-id' },
       { title: 'filterById()', to: '/documentation/array/filter-by-id' },
       { title: 'compare()', to: '/documentation/array/compare' },
-      { title: 'isNotEmpty()', to: '/documentation/array/is-not-empty' }
+      { title: 'isNotEmpty()', to: '/documentation/array/is-not-empty' },
+      { title: 'unique()', to: '/documentation/array/unique', new: true },
+      { title: 'clone()', to: '/documentation/array/clone', new: true }
     ]
   },
   {
     title: 'Object',
-    child: [{ title: 'isNotEmpty()', to: '/documentation/object/is-not-empty' }]
+    child: [
+      { title: 'isNotEmpty()', to: '/documentation/object/is-not-empty' },
+      { title: 'clone()', to: '/documentation/object/clone', new: true },
+      { title: 'compare()', to: '/documentation/object/compare', new: true }
+    ]
   },
   {
     title: 'String',
