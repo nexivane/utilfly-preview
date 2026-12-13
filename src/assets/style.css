@@ -19,6 +19,11 @@ section p {
   background: linear-gradient(#202b47, #151d31) !important;
 }
 
+pre ::selection,
+pre::selection {
+  background: rgba(15, 250, 152, 0.3) !important;
+}
+
 /* Chrome, Edge, Safari */
 html {
   color-scheme: dark;

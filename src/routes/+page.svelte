@@ -1,9 +1,6 @@
 <script>
   import Text from '@/components/ui/Text.svelte'
-  import { register } from 'utilfly'
-  import { first, last, findById } from 'utilfly/array'
-  import { isNotEmpty as isNotEmptyObject } from 'utilfly/object'
-  import { isNumber } from 'utilfly/types'
+  import { register, array, object, string, types } from 'utilfly'
   import { base } from '$app/paths'
   import Code from '../components/ui/Code.svelte'
 
@@ -22,46 +19,68 @@
   let inputValue = $state('')
   let isInputFocused = $state(false)
   let selected = $state('')
+  let activeIndex = $state(-1)
 
   const hints = [
     { text: 'items', action: () => items },
-    { text: 'first(items)', action: () => first(items) },
-    { text: 'last(items)', action: () => last(items) },
-    { text: 'findById(items, 2)', action: () => findById(items, 2) },
-    { text: 'isNumber(2)', action: () => isNumber(2) },
+    { text: 'array.isNotEmpty(items)', action: () => array.isNotEmpty(items) },
+    { text: 'array.first(items)', action: () => array.first(items) },
+    { text: 'array.second(items)', action: () => array.second(items) },
+    { text: 'array.last(items)', action: () => array.last(items) },
+    { text: 'array.findById(items, 2)', action: () => array.findById(items, 2) },
+    { text: 'array.findIndexById(items, 2)', action: () => array.findIndexById(items, 2) },
+    { text: 'array.filterById(items, 2)', action: () => array.filterById(items, 2) },
+    { text: 'array.clone(items)', action: () => array.clone(items) },
+    { text: 'array.compare(items, [...items])', action: () => array.compare(items, [...items]) },
+    { text: 'array.unique([1, 1, 2, 3])', action: () => array.unique([1, 1, 2, 3]) },
+    { text: 'object.isNotEmpty({})', action: () => object.isNotEmpty({}) },
+    { text: "object.clone({ name: 'Ada' })", action: () => object.clone({ name: 'Ada' }) },
     {
-      text: 'isNotEmpty({}) (Object)',
-      action: () => isNotEmptyObject({})
-    }
+      text: "object.compare({ name: 'Ada' }, { name: 'Ada' })",
+      action: () => object.compare({ name: 'Ada' }, { name: 'Ada' })
+    },
+    { text: "string.isNotEmpty('utilfly')", action: () => string.isNotEmpty('utilfly') },
+    { text: 'types.isBoolean(true)', action: () => types.isBoolean(true) },
+    { text: "types.isString('utilfly')", action: () => types.isString('utilfly') },
+    { text: 'types.isObject({})', action: () => types.isObject({}) },
+    { text: 'types.isArray([])', action: () => types.isArray([]) },
+    { text: 'types.isFunction(() => {})', action: () => types.isFunction(() => {}) },
+    { text: 'types.isNumber(2)', action: () => types.isNumber(2) }
   ]
 
   let filteredHints = $derived(
-    hints.filter(
-      (hint) =>
-        hint.text.toLowerCase().includes(inputValue.toLowerCase()) && hint.text !== inputValue
-    )
+    hints.filter((hint) => hint.text.toLowerCase().includes(inputValue.toLowerCase()))
   )
 
   function handleFocus() {
     isInputFocused = true
   }
 
+  function handleInput() {
+    isInputFocused = true
+    activeIndex = -1
+  }
+
   function handleBlur(event) {
     if (selectElement?.contains(event.relatedTarget)) return
 
     isInputFocused = false
+    activeIndex = -1
   }
 
   function handleOutsideClick(event) {
     if (!selectElement?.contains(event.target)) {
       isInputFocused = false
+      activeIndex = -1
     }
   }
 
   function toggleSuggestions() {
-    isInputFocused = !isInputFocused
-
     if (isInputFocused) {
+      isInputFocused = false
+      activeIndex = -1
+    } else {
+      isInputFocused = true
       inputElement?.focus()
     }
   }
@@ -74,6 +93,8 @@
       selected = item.text
       inputValue = item.text
       isInputFocused = false
+      activeIndex = -1
+      inputElement?.blur()
     } catch (error) {
       console.error('Method execution error:', error)
     }
@@ -92,13 +113,47 @@
   }
 
   function handleKeydown(event) {
+    if (event.key === 'ArrowDown') {
+      event.preventDefault()
+
+      if (!isInputFocused) {
+        isInputFocused = true
+        activeIndex = filteredHints.length > 0 ? 0 : -1
+        return
+      }
+
+      if (filteredHints.length === 0) return
+
+      activeIndex = Math.min(activeIndex + 1, filteredHints.length - 1)
+    }
+
+    if (event.key === 'ArrowUp') {
+      event.preventDefault()
+
+      if (!isInputFocused) {
+        isInputFocused = true
+        activeIndex = filteredHints.length - 1
+        return
+      }
+
+      if (filteredHints.length === 0) return
+
+      activeIndex = Math.max(activeIndex - 1, 0)
+    }
+
     if (event.key === 'Enter') {
       event.preventDefault()
-      changeInput()
+
+      if (isInputFocused && activeIndex >= 0) {
+        executeHint(filteredHints[activeIndex])
+      } else {
+        changeInput()
+      }
     }
 
     if (event.key === 'Escape') {
       isInputFocused = false
+      activeIndex = -1
       inputElement?.blur()
     }
   }
@@ -146,8 +201,10 @@
         }`}
         role="button"
         tabindex="0"
-        onkeydown={handleKeydown}
-        onclick={() => (isInputFocused = true)}
+        onclick={() => {
+          isInputFocused = true
+          inputElement?.focus()
+        }}
       >
         <div class="flex w-full items-center gap-3">
           <Text class="text-xl">🔥</Text>
@@ -155,6 +212,7 @@
           <input
             bind:this={inputElement}
             bind:value={inputValue}
+            oninput={handleInput}
             onfocus={handleFocus}
             onblur={handleBlur}
             onkeydown={handleKeydown}
@@ -166,6 +224,7 @@
           />
         </div>
 
+        <!-- Toggle -->
         <button
           type="button"
           onpointerdown={(event) => event.preventDefault()}
@@ -194,18 +253,19 @@
           class="absolute left-0 right-0 top-full z-50 mt-2 max-h-64 overflow-y-auto rounded-xl border border-white/10 bg-[#111a2e] p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.65)]"
         >
           <div class="font-mono text-sm">
-            {#each filteredHints as item (item.text)}
+            {#each filteredHints as item, i (item.text)}
               <button
                 type="button"
                 onpointerdown={(event) => event.preventDefault()}
                 onclick={() => handleSuggestClick(item)}
-                class="relative flex w-full items-center justify-between rounded-lg px-4 py-3 text-left transition hover:bg-emerald-400/10"
+                onmouseenter={() => (activeIndex = i)}
+                class={`relative flex w-full items-center justify-between rounded-lg px-4 py-3 text-left transition ${
+                  activeIndex === i
+                    ? 'bg-emerald-400/10 text-emerald-300'
+                    : 'text-gray-300 hover:bg-emerald-400/10'
+                }`}
               >
-                <span
-                  class={`transition-colors ${
-                    selected === item.text ? 'text-emerald-300' : 'text-gray-300'
-                  }`}
-                >
+                <span>
                   {item.text}
                 </span>
 
@@ -223,6 +283,7 @@
       {/if}
     </div>
 
+    <!-- Output -->
     <Code value={contentValue} json />
   </section>
 </main>

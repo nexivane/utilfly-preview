@@ -3,17 +3,36 @@
   import Text from '@/components/ui/Text.svelte'
   import Section from '@/components/ui/Section.svelte'
   import Code from '@/components/ui/Code.svelte'
+  import SubHeader from '@/components/ui/SubHeader.svelte'
+
+  const mainImport = `
+    import { types } from 'utilfly'
+  `
+
+  const alternativeImport = `
+    import { isFunction } from 'utilfly/types'
+  `
 
   const codeContent = `
-    import { isFunction } from 'utilfly/types'
+    import { types } from 'utilfly'
     
-    isFunction(() => {})
+    types.isFunction(() => {})
     // true
       `
 </script>
 
 <Header>isFunction()</Header>
 <Section>
+  <SubHeader>Description</SubHeader>
   <Text>Checks if the provided value is a function.</Text>
+</Section>
+<Section>
+  <SubHeader>Usage</SubHeader>
+  <Code value={mainImport} />
+  <Text>Alternatively, import the function directly:</Text>
+  <Code value={alternativeImport} />
+</Section>
+<Section>
+  <SubHeader>Example</SubHeader>
   <Code value={codeContent} />
 </Section>

@@ -7,7 +7,13 @@
   const version = __APP_VERSION__
 </script>
 
-<header class="sticky top-1 z-40 flex h-[90px] items-center justify-center max-[800px]:px-5">
+<header
+  class="sticky top-0 z-40 flex h-[90px] items-center justify-center
+  max-[800px]:px-5
+  bg-[#080e20]/10
+  backdrop-blur-xl
+  transition-colors duration-300"
+>
   <div class="flex w-[900px] items-center justify-between max-[800px]:w-full">
     <div class="text-[26px] font-light text-[#0ffa98]">utilfly</div>
     <div class="flex items-center">
