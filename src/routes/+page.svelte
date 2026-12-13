@@ -259,7 +259,7 @@
                 onpointerdown={(event) => event.preventDefault()}
                 onclick={() => handleSuggestClick(item)}
                 onmouseenter={() => (activeIndex = i)}
-                class={`relative flex w-full items-center justify-between rounded-lg px-4 py-3 text-left transition ${
+                class={`cursor-pointer relative flex w-full items-center justify-between rounded-lg px-4 py-3 text-left transition ${
                   activeIndex === i
                     ? 'bg-emerald-400/10 text-emerald-300'
                     : 'text-gray-300 hover:bg-emerald-400/10'
