@@ -3,10 +3,9 @@
   import Tag from '@/components/ui/Tag.svelte'
   import { base } from '$app/paths'
 
-  /* global __APP_VERSION__ */
   const version = __APP_VERSION__
 
-  let dialog = true
+  let dialog = false
 
   function openDialog() {
     dialog = true
@@ -25,8 +24,8 @@
 >
   <img src={base + '/menu.svg'} alt="hamburger" />
 </button>
-<dialog class="fixed left-0 top-0 m-0 w-full border-0 bg-[#0b132c] px-5" open={dialog}>
-  <div class="flex justify-between mt-8 mb-5">
+<dialog class="fixed left-0 top-0 m-0 w-full border-0 bg-[#0b132c]" open={dialog}>
+  <div class="flex justify-between mt-8 mb-5 mx-5">
     <Tag small type="primary">{version}</Tag>
     <div class="flex items-center justify-center gap-3">
       <a href="https://www.npmjs.com/package/utilfly">
@@ -44,5 +43,5 @@
       <img src={base + '/close.svg'} alt="close" />
     </button>
   </div>
-  <Navigation on:update={closeDialog} />
+  <Navigation class="px-5" on:update={closeDialog} />
 </dialog>

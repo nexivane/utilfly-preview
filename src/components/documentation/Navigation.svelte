@@ -4,7 +4,9 @@
   import { navigationList } from '@/constants/navigation'
   import { base } from '$app/paths'
 
-  $: routePath = $page.url.pathname.slice(base.length) || '/'
+  let { class: className = '' } = $props()
+
+  const routePath = $derived($page.url.pathname.slice(base.length) || '/')
 
   const items = navigationList
 
@@ -15,7 +17,7 @@
   }
 </script>
 
-<nav class="overflow-auto max-[800px]:h-[94vh]">
+<nav class={`${className} overflow-auto max-md:h-[calc(100dvh-100px)]`}>
   {#each items as item}
     <div>
       <button class="border-0 bg-transparent text-white hover:text-white">
@@ -28,7 +30,7 @@
             {#if !childItem.subChild}
               <a href={base + childItem.to}>
                 <button
-                  class={`flex items-center gap-2 border-0 bg-transparent py-[7px] ${
+                  class={`cursor-pointer flex items-center gap-2 border-0 bg-transparent py-[7px] ${
                     routePath === childItem.to
                       ? 'text-[#0ffa98] hover:text-[#0ffa98]'
                       : 'text-white/75 hover:text-white'
@@ -63,7 +65,7 @@
                 {#each childItem.subChild as subChildItem}
                   <a href={base + subChildItem.to}>
                     <button
-                      class={`flex items-center gap-2 border-0 bg-transparent py-[7px] ${
+                      class={`cursor-pointer flex items-center gap-2 border-0 bg-transparent py-[7px] ${
                         routePath === subChildItem.to
                           ? 'text-[#0ffa98] hover:text-[#0ffa98]'
                           : 'text-white/75 hover:text-white'
